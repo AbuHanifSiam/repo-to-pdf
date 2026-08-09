@@ -1,0 +1,8 @@
+test/
+install.sh
+install.bat
+requirements.txt
+repo_to_pdf.py
+pdf_renderer.cjs
+*.pdf
+*.html

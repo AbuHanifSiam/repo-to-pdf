@@ -1,15 +1,41 @@
 {
   "name": "repo-to-pdf",
-  "version": "1.0.0",
-  "description": "Convert any markdown-based GitHub repo into a beautifully formatted, navigable PDF.",
-  "main": "pdf_renderer.cjs",
+  "version": "2.0.0",
+  "description": "Convert any markdown-based GitHub repo into a beautifully formatted, navigable PDF with a cover page, clickable table of contents, and real page numbers.",
+  "keywords": [
+    "pdf", "markdown", "github", "docs", "course", "notes",
+    "puppeteer", "ebook", "documentation", "cli", "table-of-contents"
+  ],
+  "license": "MIT",
+  "author": "Md. Abu Hanif Siam <obscuraitbd@gmail.com>",
+  "type": "commonjs",
+  "main": "src/index.js",
+  "bin": {
+    "repo-to-pdf": "bin/repo-to-pdf.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
-    "install-deps": "npm install && pip install -r requirements.txt"
+    "start": "node bin/repo-to-pdf.js",
+    "test": "node test/smoke.test.js"
   },
   "dependencies": {
-    "puppeteer": "^22.0.0"
+    "marked": "^12.0.2",
+    "puppeteer": "^22.15.0"
   },
-  "keywords": ["pdf", "markdown", "github", "course", "notes", "puppeteer"],
-  "author": "",
-  "license": "MIT"
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AbuHanifSiam/repo-to-pdf.git"
+  },
+  "bugs": {
+    "url": "https://github.com/AbuHanifSiam/repo-to-pdf/issues"
+  },
+  "homepage": "https://github.com/AbuHanifSiam/repo-to-pdf#readme"
 }
