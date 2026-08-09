@@ -3,6 +3,7 @@
 > Convert any markdown-based GitHub course or docs repository into a beautifully formatted, fully navigable PDF — complete with a cover page, clickable table of contents, and accurate page numbers.
 
 [![npm](https://img.shields.io/npm/v/repo-to-pdf?logo=npm)](https://www.npmjs.com/package/repo-to-pdf)
+[![npm downloads](https://img.shields.io/npm/dm/repo-to-pdf)](https://www.npmjs.com/package/repo-to-pdf)
 ![Node.js](https://img.shields.io/badge/Node.js-18%2B-green?logo=node.js)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
 
