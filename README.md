@@ -2,110 +2,132 @@
 
 > Convert any markdown-based GitHub course or docs repository into a beautifully formatted, fully navigable PDF — complete with a cover page, clickable table of contents, and accurate page numbers.
 
-![Python](https://img.shields.io/badge/Python-3.10%2B-blue?logo=python)
-![Node.js](https://img.shields.io/badge/Node.js-16%2B-green?logo=node.js)
+[![npm](https://img.shields.io/npm/v/repo-to-pdf?logo=npm)](https://www.npmjs.com/package/repo-to-pdf)
+![Node.js](https://img.shields.io/badge/Node.js-18%2B-green?logo=node.js)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
-
----
-
-## ✨ Features
-
-- 🔗 **One command** — just paste a GitHub URL
-- 📑 **Auto-detects structure** — works with numbered dirs (`01-intro/`, `02-basics/`) or flat repos
-- 🏷️ **Smart metadata** — reads title & author from `course.json`, `package.json`, or `README.md`
-- 🖼️ **Embedded images** — all images baked in as base64 (works offline)
-- 📋 **Clickable TOC** — every entry jumps to its section in the PDF
-- 🔢 **Accurate page numbers** — calculated dynamically, injected before rendering
-- 📖 **Single page number** — no duplicates, clean footer only
-- 🎨 **Premium design** — dark gradient cover, Inter font, chapter dividers, code highlighting
-
----
-
-## 📋 Requirements
-
-| Tool | Version |
-|------|---------|
-| Python | 3.10 or higher |
-| Node.js | 16 or higher |
-| Git | Any recent version |
 
 ---
 
 ## 🚀 Quick Start
 
-### 1. Clone this repo
+No install, no clone — one command:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/repo-to-pdf.git
-cd repo-to-pdf
+npx repo-to-pdf https://github.com/btholt/complete-intro-to-product-management
 ```
 
-### 2. Install dependencies
+A PDF appears in your current directory. ✅
 
-**Windows:**
-```bat
-install.bat
-```
-
-**macOS / Linux:**
-```bash
-chmod +x install.sh && ./install.sh
-```
-
-**Manual:**
-```bash
-pip install -r requirements.txt
-npm install
-```
-
-### 3. Run it!
+Install it globally if you use it often:
 
 ```bash
-python repo_to_pdf.py https://github.com/btholt/complete-intro-to-product-management
+npm install -g repo-to-pdf
+repo-to-pdf https://github.com/user/docs
 ```
 
-That's it. A PDF will appear in the current directory. ✅
+The only requirements are **Node.js 18+** and **git**. Chromium is downloaded automatically by Puppeteer on first install (~200 MB).
 
 ---
 
-## 📖 Usage
+## ✨ Features
+
+- 🔗 **One command** — paste a GitHub URL, or point it at a local folder
+- 📑 **Auto-detects structure** — numbered dirs (`01-intro/`, `02-basics/`) or flat repos
+- 🏷️ **Smart metadata** — reads title & author from `course.json`, `package.json`, or `README.md`
+- 🖼️ **Embedded images** — baked in as base64, so the PDF works offline
+- 📋 **Clickable TOC** — every entry jumps to its section
+- 🔢 **Real page numbers** — measured in the browser, injected before rendering
+- 🎨 **Premium design** — dark gradient cover, Inter font, chapter dividers, code highlighting
+- 🧩 **Usable as a library** — import it and drive the pipeline yourself
+
+---
+
+## 📖 CLI Usage
 
 ```
-python repo_to_pdf.py <github-url> [options]
+repo-to-pdf <github-url|local-path> [options]
 ```
 
-### Arguments
-
-| Argument | Description |
-|----------|-------------|
-| `url` | GitHub repository URL *(required)* |
-| `--output`, `-o` | Output PDF path (default: `<repo-name>.pdf`) |
-| `--title`, `-t` | Override the document title |
-| `--subtitle`, `-s` | Add a subtitle below the title |
-| `--author`, `-a` | Override the author name |
-| `--branch`, `-b` | Clone a specific branch |
+| Option | Description |
+|--------|-------------|
+| `-o, --output <file>` | Output PDF path (default: `<repo-name>.pdf`) |
+| `-t, --title <text>` | Override the document title |
+| `-s, --subtitle <text>` | Subtitle for the cover page |
+| `-a, --author <text>` | Override the author name |
+| `-b, --branch <name>` | Branch to clone (remote URLs only) |
+| `--html <file>` | Also write the intermediate HTML here |
 | `--keep-temp` | Keep the cloned repo after conversion |
 | `--no-cover` | Skip the cover page |
+| `--quiet` | Suppress progress output |
+| `--verbose` | Print the anchor → page-number mapping |
+| `-h, --help` | Show help |
+| `-v, --version` | Show the version |
 
 ### Examples
 
 ```bash
-# Basic — uses repo name, auto-detects title & author
-python repo_to_pdf.py https://github.com/btholt/complete-intro-to-product-management
+# Basic — auto-detects title & author
+npx repo-to-pdf https://github.com/btholt/complete-intro-to-product-management
 
 # Custom output filename
-python repo_to_pdf.py https://github.com/user/my-docs --output my-notes.pdf
+npx repo-to-pdf https://github.com/user/my-docs --output my-notes.pdf
 
 # Override title and author
-python repo_to_pdf.py https://github.com/user/repo \
+npx repo-to-pdf https://github.com/user/repo \
   --title "Advanced React Patterns" \
   --author "Kent C. Dodds"
 
-# Specific branch, keep cloned repo for inspection
-python repo_to_pdf.py https://github.com/user/repo --branch main --keep-temp
+# A specific branch, keeping the clone for inspection
+npx repo-to-pdf https://github.com/user/repo --branch main --keep-temp
 
-# Skip cover page (content-only PDF)
-python repo_to_pdf.py https://github.com/user/repo --no-cover
+# A local folder, no cover page
+npx repo-to-pdf ./docs --no-cover --output handbook.pdf
+
+# Debug a layout problem by keeping the HTML
+npx repo-to-pdf ./docs --html debug.html
+```
+
+---
+
+## 🧩 Programmatic API
+
+```js
+const { convertRepo, convertDirectory } = require('repo-to-pdf');
+
+// Clone and convert
+const { output, meta, sections } = await convertRepo(
+  'https://github.com/user/docs',
+  { output: 'notes.pdf', title: 'My Notes', log: console.log }
+);
+
+// Or convert a folder you already have
+await convertDirectory('./docs', { output: 'handbook.pdf', cover: false });
+```
+
+Both accept:
+
+| Option | Type | Default | Meaning |
+|--------|------|---------|---------|
+| `output` | `string` | `<name>.pdf` | Destination PDF path |
+| `title` / `subtitle` / `author` | `string` | detected | Metadata overrides |
+| `cover` | `boolean` | `true` | Include the cover page |
+| `css` | `string` | built-in | Replace the entire stylesheet |
+| `htmlOut` | `string` | – | Also write the intermediate HTML |
+| `log` | `function` | no-op | Progress callback |
+| `verbose` | `boolean` | `false` | Log the anchor → page mapping |
+| `branch` | `string` | – | `convertRepo` only — branch to clone |
+| `keepTemp` | `boolean` | `false` | `convertRepo` only — keep the clone |
+
+The building blocks are exported too, if you want to assemble your own pipeline:
+
+```js
+const {
+  cloneRepo, detectMetadata, discoverSections, buildHtml, renderPdf, CSS,
+} = require('repo-to-pdf');
+
+const meta     = detectMetadata('./docs');
+const sections = discoverSections('./docs');
+const html     = buildHtml({ meta, sections, repo: './docs', css: CSS + '\nbody{font-size:11pt}' });
 ```
 
 ---
@@ -159,12 +181,11 @@ repo/
 repo/
 ├── getting-started.md
 ├── core-concepts.md
-├── advanced-topics.md
 └── conclusion.md
 ```
 
-### Mixed (any structure with .md files)
-The tool recursively finds all `.md` files, skips boilerplate (`README`, `CONTRIBUTING`, `LICENSE`, `CHANGELOG`), and groups by top-level directory.
+### Mixed
+All `.md` files are found recursively; boilerplate (`README`, `CONTRIBUTING`, `LICENSE`, `CHANGELOG`) is skipped and the rest is grouped by top-level directory.
 
 ---
 
@@ -172,13 +193,42 @@ The tool recursively finds all `.md` files, skips boilerplate (`README`, `CONTRI
 
 ```
 repo-to-pdf/
-├── repo_to_pdf.py      # Main CLI — clone, discover, build HTML
-├── pdf_renderer.cjs    # Node.js — HTML → PDF via Puppeteer
-├── requirements.txt    # Python deps (markdown)
-├── package.json        # Node deps (puppeteer)
-├── install.bat         # Windows setup
-├── install.sh          # macOS/Linux setup
-└── README.md
+├── bin/repo-to-pdf.js   # CLI entry point
+├── src/
+│   ├── index.js         # Public API — convertRepo / convertDirectory
+│   ├── git.js           # Shallow clone helpers
+│   ├── metadata.js      # Title / author / subtitle detection
+│   ├── discover.js      # Markdown discovery + section grouping
+│   ├── html.js          # Markdown → styled HTML, image embedding
+│   ├── render.js        # HTML → PDF via Puppeteer, page-number injection
+│   └── styles.js        # The print stylesheet
+├── test/smoke.test.js   # Dependency-free tests
+└── repo_to_pdf.py       # Legacy Python CLI (see below)
+```
+
+---
+
+## 🛠️ Development
+
+```bash
+git clone https://github.com/AbuHanifSiam/repo-to-pdf.git
+cd repo-to-pdf
+npm install
+npm test              # logic tests only (fast)
+RUN_PDF=1 npm test    # also renders a real PDF
+node bin/repo-to-pdf.js ./some-docs-folder
+```
+
+---
+
+## 🐍 Legacy Python CLI
+
+Version 1 was a Python script. It still works and is kept in the repo, but the
+npm package is the supported path — it needs no Python and no `pip install`.
+
+```bash
+pip install -r requirements.txt && npm install
+python repo_to_pdf.py https://github.com/user/repo
 ```
 
 ---
@@ -194,19 +244,19 @@ This tool converts any markdown course repo into a fully navigable PDF that I ca
 ## 🐛 Troubleshooting
 
 **`git clone` fails**
-- Check that the repo URL is correct and publicly accessible
-- For private repos, ensure your SSH key or token is configured
+Check the URL is correct and publicly accessible. For private repos, make sure your SSH key or token is configured.
 
-**`node` not found**
-- Install Node.js from [nodejs.org](https://nodejs.org)
+**Chromium download fails or is blocked**
+Point Puppeteer at a Chrome you already have:
+```bash
+export PUPPETEER_EXECUTABLE_PATH="/path/to/chrome"
+```
 
 **PDF is blank or missing content**
-- Run with `--keep-temp` and inspect the generated HTML file
-- Some repos use non-standard image paths that may not resolve
+Run with `--html debug.html` and open the HTML in a browser. Some repos use non-standard image paths that may not resolve.
 
-**Page numbers are off by 1-2**
-- This is a known approximation — the calculation uses `offsetTop / A4_height`
-- Open an issue with the repo URL and we can improve the heuristic
+**Page numbers are off by 1–2**
+A known approximation — the calculation uses `offsetTop / A4_height`. Open an issue with the repo URL and we can improve the heuristic.
 
 ---
 
