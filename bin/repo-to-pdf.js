@@ -8,11 +8,11 @@ const { convertRepo, convertDirectory } = require('../src/index');
 const pkg = require('../package.json');
 
 const HELP = `
-repo-to-pdf ${pkg.version}
+repo-pdf-notes ${pkg.version}
 Convert a markdown-based GitHub repo into a navigable PDF.
 
 Usage:
-  repo-to-pdf <github-url|local-path> [options]
+  repo-pdf-notes <github-url|local-path> [options]
 
 Options:
   -o, --output <file>    Output PDF path            (default: <repo-name>.pdf)
@@ -29,9 +29,9 @@ Options:
   -v, --version          Show the version
 
 Examples:
-  npx repo-to-pdf https://github.com/btholt/complete-intro-to-product-management
-  repo-to-pdf https://github.com/user/docs --output my-notes.pdf
-  repo-to-pdf ./local-docs-folder --title "Internal Handbook" --no-cover
+  npx repo-pdf-notes https://github.com/btholt/complete-intro-to-product-management
+  repo-pdf-notes https://github.com/user/docs --output my-notes.pdf
+  repo-pdf-notes ./local-docs-folder --title "Internal Handbook" --no-cover
 `;
 
 const WITH_VALUE = new Map([

@@ -2,8 +2,8 @@
 
 > Convert any markdown-based GitHub course or docs repository into a beautifully formatted, fully navigable PDF — complete with a cover page, clickable table of contents, and accurate page numbers.
 
-[![npm](https://img.shields.io/npm/v/repo-to-pdf?logo=npm)](https://www.npmjs.com/package/repo-to-pdf)
-[![npm downloads](https://img.shields.io/npm/dm/repo-to-pdf)](https://www.npmjs.com/package/repo-to-pdf)
+[![npm](https://img.shields.io/npm/v/repo-pdf-notes?logo=npm)](https://www.npmjs.com/package/repo-pdf-notes)
+[![npm downloads](https://img.shields.io/npm/dm/repo-pdf-notes)](https://www.npmjs.com/package/repo-pdf-notes)
 ![Node.js](https://img.shields.io/badge/Node.js-18%2B-green?logo=node.js)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
 
@@ -14,7 +14,7 @@
 No install, no clone — one command:
 
 ```bash
-npx repo-to-pdf https://github.com/btholt/complete-intro-to-product-management
+npx repo-pdf-notes https://github.com/btholt/complete-intro-to-product-management
 ```
 
 A PDF appears in your current directory. ✅
@@ -22,8 +22,8 @@ A PDF appears in your current directory. ✅
 Install it globally if you use it often:
 
 ```bash
-npm install -g repo-to-pdf
-repo-to-pdf https://github.com/user/docs
+npm install -g repo-pdf-notes
+repo-pdf-notes https://github.com/user/docs
 ```
 
 The only requirements are **Node.js 18+** and **git**. Chromium is downloaded automatically by Puppeteer on first install (~200 MB).
@@ -46,7 +46,7 @@ The only requirements are **Node.js 18+** and **git**. Chromium is downloaded au
 ## 📖 CLI Usage
 
 ```
-repo-to-pdf <github-url|local-path> [options]
+repo-pdf-notes <github-url|local-path> [options]
 ```
 
 | Option | Description |
@@ -68,24 +68,24 @@ repo-to-pdf <github-url|local-path> [options]
 
 ```bash
 # Basic — auto-detects title & author
-npx repo-to-pdf https://github.com/btholt/complete-intro-to-product-management
+npx repo-pdf-notes https://github.com/btholt/complete-intro-to-product-management
 
 # Custom output filename
-npx repo-to-pdf https://github.com/user/my-docs --output my-notes.pdf
+npx repo-pdf-notes https://github.com/user/my-docs --output my-notes.pdf
 
 # Override title and author
-npx repo-to-pdf https://github.com/user/repo \
+npx repo-pdf-notes https://github.com/user/repo \
   --title "Advanced React Patterns" \
   --author "Kent C. Dodds"
 
 # A specific branch, keeping the clone for inspection
-npx repo-to-pdf https://github.com/user/repo --branch main --keep-temp
+npx repo-pdf-notes https://github.com/user/repo --branch main --keep-temp
 
 # A local folder, no cover page
-npx repo-to-pdf ./docs --no-cover --output handbook.pdf
+npx repo-pdf-notes ./docs --no-cover --output handbook.pdf
 
 # Debug a layout problem by keeping the HTML
-npx repo-to-pdf ./docs --html debug.html
+npx repo-pdf-notes ./docs --html debug.html
 ```
 
 ---
@@ -93,7 +93,7 @@ npx repo-to-pdf ./docs --html debug.html
 ## 🧩 Programmatic API
 
 ```js
-const { convertRepo, convertDirectory } = require('repo-to-pdf');
+const { convertRepo, convertDirectory } = require('repo-pdf-notes');
 
 // Clone and convert
 const { output, meta, sections } = await convertRepo(
@@ -124,7 +124,7 @@ The building blocks are exported too, if you want to assemble your own pipeline:
 ```js
 const {
   cloneRepo, detectMetadata, discoverSections, buildHtml, renderPdf, CSS,
-} = require('repo-to-pdf');
+} = require('repo-pdf-notes');
 
 const meta     = detectMetadata('./docs');
 const sections = discoverSections('./docs');
@@ -217,7 +217,7 @@ cd repo-to-pdf
 npm install
 npm test              # logic tests only (fast)
 RUN_PDF=1 npm test    # also renders a real PDF
-node bin/repo-to-pdf.js ./some-docs-folder
+node bin/repo-to-pdf.js ./some-docs-folder  # or: repo-pdf-notes ./some-docs-folder (after npm link)
 ```
 
 ---

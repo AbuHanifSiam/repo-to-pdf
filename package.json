@@ -1,5 +1,5 @@
 {
-  "name": "repo-to-pdf",
+  "name": "repo-pdf-notes",
   "version": "2.0.0",
   "description": "Convert any markdown-based GitHub repo into a beautifully formatted, navigable PDF with a cover page, clickable table of contents, and real page numbers.",
   "keywords": [
@@ -11,7 +11,7 @@
   "type": "commonjs",
   "main": "src/index.js",
   "bin": {
-    "repo-to-pdf": "bin/repo-to-pdf.js"
+    "repo-pdf-notes": "bin/repo-to-pdf.js"
   },
   "files": [
     "bin/",
