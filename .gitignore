@@ -1,0 +1,8 @@
+node_modules/
+*.pdf
+*.html
+__pycache__/
+*.pyc
+.env
+tmp/
+temp/

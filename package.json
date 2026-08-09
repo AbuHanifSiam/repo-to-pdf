@@ -1,0 +1,15 @@
+{
+  "name": "repo-to-pdf",
+  "version": "1.0.0",
+  "description": "Convert any markdown-based GitHub repo into a beautifully formatted, navigable PDF.",
+  "main": "pdf_renderer.cjs",
+  "scripts": {
+    "install-deps": "npm install && pip install -r requirements.txt"
+  },
+  "dependencies": {
+    "puppeteer": "^22.0.0"
+  },
+  "keywords": ["pdf", "markdown", "github", "course", "notes", "puppeteer"],
+  "author": "",
+  "license": "MIT"
+}
